@@ -1,0 +1,4 @@
+interface:
+  display_name: "Obsidian + Claudian 知识库"
+  short_description: "建立 AI 可读的 Obsidian 知识库"
+  default_prompt: "Use $obsidian-claudian-knowledge-vault 帮我把原始资料整理成 Obsidian raw/wiki 知识库。"

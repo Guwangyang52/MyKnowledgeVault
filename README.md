@@ -8,8 +8,9 @@
 
 - 一个 Codex skill：`obsidian-claudian-knowledge-vault/`
 - 一个初始化脚本：生成接近“医学科研进化知识库”风格的 Obsidian 知识库目录、`CLAUDE.md`、`AGENTS.md`、`raw/`、`wiki/`、`_templates/` 和日志
-- 一套知识库规则：规定 raw 资料如何整理成 wiki 知识
+- 一套知识库编译规则：规定 raw 资料如何整理成可被 Codex / Claude Code 调用的 wiki 知识
 - 一组提示词模板：指导 Claudian、Codex 或 Claude Code 逐步整理知识库
+- 一个质检脚本：检查分析项目是否达到结构和复用标准
 
 它不是 Obsidian 插件，也不是独立桌面软件。它的定位是：
 
@@ -84,8 +85,12 @@ D:\MyKnowledgeVault\
     ├── analysis-manifest.yaml
     ├── analysis-code.R
     ├── analysis-code.py
+    ├── data-README.md
+    ├── output-README.md
     ├── concept.md
     └── source.md
+└── tools/
+    └── audit_knowledge_vault.py
 ```
 
 然后用 Obsidian 打开：
@@ -145,6 +150,22 @@ wiki/analyses/<项目名>/README.md
 wiki/analyses/线性回归.md
 wiki/analyses/逻辑回归.md
 ```
+
+内容也不能只是摘要。每个分析项目必须整理到足够让 Codex / Claude Code 复用的程度：
+
+- `README.md` 写清问题背景、适用/不适用场景、输入字段表、依赖、代码逻辑、运行方式、输出解释、新数据适配、常见错误和 AI 使用提示。
+- `code.R` 或 `code.py` 从 raw 代码中清理出来，使用相对路径，默认读 `data/`、写 `output/`。
+- `data/` 放公开/脱敏示例数据，或至少放字段说明。
+- `output/` 放输出说明，解释每个图表/表格/文件的含义。
+- `manifest.yaml` 写清检索关键词、输入要求、输出、原始资料路径和适合的用户请求。
+
+整理后可以运行：
+
+```powershell
+python .\tools\audit_knowledge_vault.py "D:\MyKnowledgeVault"
+```
+
+如果提示错误，说明这个知识单元还没有达到可复用入库标准。
 
 更多提示词见：
 

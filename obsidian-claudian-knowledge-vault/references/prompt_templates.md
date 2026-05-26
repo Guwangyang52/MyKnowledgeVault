@@ -20,6 +20,14 @@
 - 分析项目必须是目录：wiki/analyses/<项目名>/README.md。
 - 不要创建 wiki/analyses/线性回归.md、wiki/analyses/逻辑回归.md 这类扁平文件。
 - 如果一个 raw 项目包含多个方法，应拆成多个 wiki/analyses/<方法名>/ 目录，或创建一个 synthesis 总览后链接到多个分析目录。
+
+重要内容要求：
+- README.md 不能只是摘要，必须写清问题背景、适用/不适用场景、输入字段表、依赖、代码逻辑、运行方式、输出解释、新数据适配、常见错误、AI 使用提示。
+- code.R/code.py 必须从 raw 代码中清理出来，使用相对路径，默认读 data/、写 output/，并保留关键注释。
+- data/ 必须有公开/脱敏示例数据，或 README.md 字段说明。
+- output/ 必须有 README.md，解释每个预期图表/表格/文件。
+- manifest.yaml 必须包含 retrieval_keywords、required_columns、outputs、raw_path、suitable_user_requests。
+- 整理完成后运行 tools/audit_knowledge_vault.py，修复错误后再认为入库完成。
 ```
 
 ## 执行任务前先使用知识库
@@ -42,5 +50,6 @@
 1. 总结任务目标、输入、方法、关键代码、输出和限制。
 2. 判断它应该进入 wiki/analyses、wiki/concepts、wiki/sources、wiki/synthesis，还是 my-skills。
 3. 生成一份 knowledge_candidate.md。
-4. 在我确认前，不要直接改写正式 wiki。
+4. 如果进入 wiki/analyses，必须整理成 README.md、manifest.yaml、code.R/code.py、data/、output/README.md 的目录结构。
+5. 在我确认前，不要直接改写正式 wiki。
 ```

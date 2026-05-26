@@ -7,7 +7,7 @@
 这个项目提供：
 
 - 一个 Codex skill：`obsidian-claudian-knowledge-vault/`
-- 一个初始化脚本：生成 Obsidian 知识库目录、`CLAUDE.md`、`AGENTS.md`、`raw/`、`wiki/`、模板和日志
+- 一个初始化脚本：生成接近“医学科研进化知识库”风格的 Obsidian 知识库目录、`CLAUDE.md`、`AGENTS.md`、`raw/`、`wiki/`、`_templates/` 和日志
 - 一套知识库规则：规定 raw 资料如何整理成 wiki 知识
 - 一组提示词模板：指导 Claudian、Codex 或 Claude Code 逐步整理知识库
 
@@ -61,6 +61,33 @@ Use $obsidian-claudian-knowledge-vault 帮我在 D:\MyKnowledgeVault 初始化�
 python .\obsidian-claudian-knowledge-vault\scripts\init_knowledge_vault.py "D:\MyKnowledgeVault" --title "我的知识库"
 ```
 
+初始化后会生成类似下面的结构：
+
+```text
+D:\MyKnowledgeVault\
+├── CLAUDE.md
+├── AGENTS.md
+├── 首页.md
+├── raw/
+│   ├── analyses/
+│   ├── papers/
+│   └── sources/
+├── wiki/
+│   ├── analyses/
+│   ├── concepts/
+│   ├── sources/
+│   ├── synthesis/
+│   ├── index.md
+│   └── log.md
+└── _templates/
+    ├── analysis-README.md
+    ├── analysis-manifest.yaml
+    ├── analysis-code.R
+    ├── analysis-code.py
+    ├── concept.md
+    └── source.md
+```
+
 然后用 Obsidian 打开：
 
 ```text
@@ -104,6 +131,19 @@ D:\MyKnowledgeVault\raw\sources\某个主题资料\
 5. 至少包含 README.md、manifest.yaml、code.py 或 code.R、data/、output/README.md。
 6. 更新 wiki/index.md 和 wiki/log.md。
 7. 标记隐私数据、未授权文件、大文件和不适合发布到 GitHub 的内容。
+```
+
+注意：分析项目必须生成目录结构：
+
+```text
+wiki/analyses/<项目名>/README.md
+```
+
+不要生成这种扁平结构：
+
+```text
+wiki/analyses/线性回归.md
+wiki/analyses/逻辑回归.md
 ```
 
 更多提示词见：

@@ -87,6 +87,8 @@ wiki/analyses/<项目名>/
   output/
 ```
 
+不要把分析项目整理成 `wiki/analyses/线性回归.md`、`wiki/analyses/逻辑回归.md` 这种扁平文件。即使只是单个方法，也必须使用目录结构：`wiki/analyses/<项目名>/README.md`。
+
 `README.md` 必须说明：
 
 - 问题背景

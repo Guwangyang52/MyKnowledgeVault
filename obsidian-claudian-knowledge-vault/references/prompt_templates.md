@@ -15,6 +15,11 @@
 7. 如果是主题综述，生成或更新 wiki/synthesis/<主题>.md。
 8. 更新 wiki/index.md 和 wiki/log.md。
 9. 标记隐私数据、未授权文件、大文件和不适合发布到 GitHub 的内容。
+
+重要结构要求：
+- 分析项目必须是目录：wiki/analyses/<项目名>/README.md。
+- 不要创建 wiki/analyses/线性回归.md、wiki/analyses/逻辑回归.md 这类扁平文件。
+- 如果一个 raw 项目包含多个方法，应拆成多个 wiki/analyses/<方法名>/ 目录，或创建一个 synthesis 总览后链接到多个分析目录。
 ```
 
 ## 执行任务前先使用知识库
